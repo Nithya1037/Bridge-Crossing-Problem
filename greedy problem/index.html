@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BridgeAI - Bridge Crossing Optimizer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-bridge-water"></i> BridgeAI
+        </div>
+        <nav>
+            <button class="nav-btn active" data-target="home"><i class="fa-solid fa-house"></i> <span>Home</span></button>
+            <button class="nav-btn" data-target="input"><i class="fa-solid fa-keyboard"></i> <span>Input</span></button>
+            <button class="nav-btn" data-target="animate"><i class="fa-solid fa-person-running"></i> <span>Animate</span></button>
+            <button class="nav-btn" data-target="timeline"><i class="fa-solid fa-list-ol"></i> <span>Timeline</span></button>
+            <button class="nav-btn" data-target="algorithm"><i class="fa-solid fa-code"></i> <span>Algorithm</span></button>
+            <button class="nav-btn" data-target="complexity"><i class="fa-solid fa-chart-simple"></i> <span>Complexity</span></button>
+        </nav>
+    </header>
+
+    <main id="app">
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="badges">
+                    <span class="badge">Greedy</span>
+                    <span class="badge">O(n log n)</span>
+                    <span class="badge">Flashlight Problem</span>
+                </div>
+                <h1>Bridge Crossing Optimizer</h1>
+                <p class="subtitle">Greedy · O(n log n) · Optimal Strategy</p>
+                <p class="description">
+                    Given n people with different crossing times, find the minimum time for all to cross a dark bridge using a greedy algorithm with a single flashlight. Only 2 can cross at a time, moving at the slower person's pace.
+                </p>
+                
+                <div class="example-card">
+                    <h3>Live Example</h3>
+                    <p>Persons: <code>[1, 2, 5, 10]</code></p>
+                    <p class="answer">Optimal Answer: <strong>17 minutes</strong></p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fa-solid fa-stopwatch"></i>
+                        <h4>O(n log n)</h4>
+                        <p>Time Complexity</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-memory"></i>
+                        <h4>O(n)</h4>
+                        <p>Space Complexity</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fa-solid fa-chess-knight"></i>
+                        <h4>Greedy</h4>
+                        <p>Strategy</p>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary goto-btn" data-target="input">Get Started</button>
+                    <button class="btn btn-secondary goto-btn" data-target="animate">Run Animation</button>
+                    <button class="btn btn-outline goto-btn" data-target="timeline">See Step Timeline</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- INPUT PAGE -->
+        <section id="input" class="page">
+            <div class="container">
+                <h2>Configure Problem</h2>
+                <div class="input-layout">
+                    <div class="input-panel card">
+                        <div class="input-header">
+                            <h3>People Crossing Times</h3>
+                            <button id="add-person-btn" class="btn btn-sm btn-outline"><i class="fa-solid fa-plus"></i> Add Person</button>
+                        </div>
+                        <div id="people-inputs" class="inputs-list">
+                            <!-- Injected by JS -->
+                        </div>
+                        <button id="solve-btn" class="btn btn-primary w-100">Solve <i class="fa-solid fa-bolt"></i></button>
+                    </div>
+                    <div class="result-panel card">
+                        <h3>Result Summary</h3>
+                        <div id="result-content" class="empty-state">
+                            <i class="fa-solid fa-calculator"></i>
+                            <p>Click "Solve" to see the optimal strategy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANIMATE PAGE -->
+        <section id="animate" class="page">
+            <div class="container animate-container">
+                <div class="animate-header">
+                    <h2>Bridge Crossing Simulation</h2>
+                    <div class="timer">Time: <span id="anim-timer">0</span> min</div>
+                </div>
+                
+                <div class="bridge-scene">
+                    <div class="shore left-shore" id="shore-left">
+                        <div class="shore-label">Start</div>
+                        <div class="people-container" id="left-people"></div>
+                    </div>
+                    
+                    <div class="bridge-wrapper">
+                        <div class="bridge"></div>
+                        <div class="crossing-area" id="crossing-area">
+                            <div id="flashlight" class="flashlight hidden"><i class="fa-solid fa-flashlight"></i></div>
+                        </div>
+                    </div>
+                    
+                    <div class="shore right-shore" id="shore-right">
+                        <div class="shore-label">Finish</div>
+                        <div class="people-container" id="right-people"></div>
+                    </div>
+                </div>
+                
+                <div class="anim-controls card">
+                    <button id="anim-restart" class="btn btn-outline"><i class="fa-solid fa-backward-step"></i> Restart</button>
+                    <button id="anim-prev" class="btn btn-outline"><i class="fa-solid fa-chevron-left"></i> Prev Step</button>
+                    <button id="anim-play" class="btn btn-primary"><i class="fa-solid fa-play"></i> Play</button>
+                    <button id="anim-next" class="btn btn-outline">Next Step <i class="fa-solid fa-chevron-right"></i></button>
+                    
+                    <div class="step-indicator" id="step-indicator">Step 0 / 0</div>
+                </div>
+                
+                <div class="current-step-desc card" id="current-step-desc">
+                    Ready to start simulation.
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE PAGE -->
+        <section id="timeline" class="page">
+            <div class="container">
+                <h2>Step Timeline</h2>
+                <div class="timeline-summary card">
+                    <h3>Total Optimal Time: <span id="timeline-total-time" class="accent-text">--</span> minutes</h3>
+                </div>
+                <div class="timeline-container" id="timeline-list">
+                    <!-- Injected by JS -->
+                    <div class="empty-state">
+                        <p>Go to the Input page and Solve first.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALGORITHM PAGE -->
+        <section id="algorithm" class="page">
+            <div class="container">
+                <h2>The Greedy Algorithm</h2>
+                
+                <div class="algorithm-grid">
+                    <div class="card algo-explanation">
+                        <h3>Strategy Overview</h3>
+                        <p>To minimize the total time, we need to minimize the time wasted by slow people returning the flashlight, and group slow people together so their times don't add up repeatedly.</p>
+                        
+                        <div class="strategy">
+                            <h4>Strategy A: Return with fastest</h4>
+                            <p>Send the two fastest (p1, p2). Fastest (p1) returns. Send the two slowest (pn-1, pn). Next fastest (p2) returns.</p>
+                            <p><strong>Cost:</strong> <code>t[1] + 2*t[2] + t[n]</code></p>
+                        </div>
+                        
+                        <div class="strategy">
+                            <h4>Strategy B: Simplest greedy</h4>
+                            <p>Send the fastest (p1) with the slowest (pn). Fastest (p1) returns. Send fastest (p1) with second slowest (pn-1). Fastest (p1) returns.</p>
+                            <p><strong>Cost:</strong> <code>2*t[1] + t[n-1] + t[n]</code></p>
+                        </div>
+                        
+                        <p class="highlight-box">The optimal algorithm sorts the array of times, then repeatedly applies the cheaper of <strong>Strategy A</strong> or <strong>Strategy B</strong> for the remaining slowest pair until 3 or fewer people are left.</p>
+                    </div>
+                    
+                    <div class="card code-block">
+                        <h3>Python Implementation</h3>
+                        <pre><code>def bridge_crossing(times):
+    times.sort()
+    n = len(times)
+    total_time = 0
+    
+    while n > 3:
+        # Cost of Strategy A
+        costA = times[1] + times[0] + times[n-1] + times[1]
+        
+        # Cost of Strategy B
+        costB = times[n-1] + times[0] + times[n-2] + times[0]
+        
+        total_time += min(costA, costB)
+        n -= 2
+        
+    if n == 3:
+        total_time += times[0] + times[1] + times[2]
+    elif n == 2:
+        total_time += times[1]
+    elif n == 1:
+        total_time += times[0]
+        
+    return total_time</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPLEXITY PAGE -->
+        <section id="complexity" class="page">
+            <div class="container">
+                <h2>Time & Space Complexity</h2>
+                
+                <div class="complexity-cards">
+                    <div class="card big-o">
+                        <h3>Time Complexity</h3>
+                        <div class="big-o-val">O(n log n)</div>
+                        <p>The dominant operation is sorting the initial array of times. After sorting, the greedy choices are made in a single pass <code>O(n)</code>.</p>
+                    </div>
+                    <div class="card big-o">
+                        <h3>Space Complexity</h3>
+                        <div class="big-o-val">O(n)</div>
+                        <p>We need an array to store the crossing times. Auxiliary space is <code>O(1)</code> if sorting in-place, but creating timeline steps may take <code>O(n)</code> space.</p>
+                    </div>
+                </div>
+                
+                <div class="card chart-container">
+                    <h3>Performance Comparison</h3>
+                    <div class="chart">
+                        <div class="chart-row">
+                            <div class="chart-label">Greedy O(n log n)</div>
+                            <div class="chart-bar bar-optimal" style="width: 15%">Extremely Fast</div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">Dynamic Programming O(n²)</div>
+                            <div class="chart-bar bar-dp" style="width: 35%">Moderate</div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">Brute Force O(n!)</div>
+                            <div class="chart-bar bar-brute" style="width: 90%">Intractable for n > 15</div>
+                        </div>
+                    </div>
+                    <p class="chart-desc">The Greedy approach drastically outperforms Brute Force, ensuring optimal paths are found instantly even for thousands of people.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
